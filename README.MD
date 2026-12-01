@@ -23,7 +23,7 @@ Serviço de envio de emails desenvolvido com FastAPI, pensado para integração 
 * Execução em background (BackgroundTasks)
 * Validação de dados com Pydantic
 * Suporte a múltiplos destinatários
-* Pronto para integração com formulários externos
+* Integração com formulários externos em ambiente controlado
 
 ---
 
@@ -43,6 +43,7 @@ cd mail-sender
 ```bash
 python -m venv venv
 venv\Scripts\activate  # Windows
+# Linux/macOS: source venv/bin/activate
 ```
 
 ---
@@ -73,7 +74,7 @@ MAIL_PASSWORD=SUA_APP_PASSWORD
 ### 5. Rodar o projeto
 
 ```bash
-python app.py
+python -m app.app
 ```
 
 Ou:
@@ -104,7 +105,7 @@ http://127.0.0.1:8000/docs
 
 ### POST `/enviar-email`
 
-Envia um email de forma assíncrona.
+Agenda o envio de um email em background; a resposta não confirma entrega SMTP. Não exponha o endpoint publicamente sem autenticação, limitação de requisições e controle de destinatários.
 
 ### Exemplo de requisição:
 
